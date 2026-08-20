@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b2e18">
+<title>Sejarah Tingkatan 3 KSSM | Bab 1–8</title>
+<style>
+:root{
+  --ink:#24170f;--muted:#6f6257;--paper:#fbf7ef;--card:#fffdf8;--line:#e7dccb;
+  --gold:#b88528;--brown:#5b3820;--brown2:#7a4c2a;--cream:#efe1c5;--green:#49624a;
+  --shadow:0 14px 40px rgba(52,34,18,.12)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(rgba(251,247,239,.92), rgba(251,247,239,.92)), url("assets/hero-sejarah.jpg") center top / cover fixed no-repeat;color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.shell{max-width:1180px;margin:auto;padding:18px}
+.hero{min-height:470px;border-radius:30px;overflow:hidden;position:relative;background:#2b1d13 url('assets/hero-sejarah.jpg') center/cover no-repeat;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,18,10,.96) 0%,rgba(29,18,10,.80) 44%,rgba(29,18,10,.28) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,7,.48),transparent 42%)}
+.hero-inner{position:relative;z-index:2;max-width:700px;padding:66px 52px;color:white}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.11);border-radius:999px;padding:8px 13px;font-size:14px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,6vw,68px);line-height:1.02;margin:18px 0 12px;letter-spacing:-.03em}
+.hero p{font-size:18px;line-height:1.7;color:rgba(255,255,255,.89);max-width:650px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 15px;border-radius:14px;font-weight:750;transition:.2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:white;border-color:var(--gold)}
+.btn.hero-btn{background:white;border-color:white;color:#2c1a0e}
+.btn.hero-secondary{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.34);color:white}
+.nav{display:flex;gap:8px;flex-wrap:wrap;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);padding:10px;border:1px solid var(--line);border-radius:17px;position:sticky;top:8px;z-index:20;margin-bottom:18px;box-shadow:0 6px 20px rgba(66,42,22,.08)}
+.nav button{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:11px;font-weight:700}
+.nav button.active{background:var(--brown);color:white}
+.view{display:none}
+.view.active{display:block}
+.panel{background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 25px rgba(66,42,22,.06);backdrop-filter:blur(2px)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 14px}
+.section-title h2{font-family:Georgia,serif;font-size:28px;margin:0}
+.small{font-size:13px;color:var(--muted)}
+.progress{height:11px;background:#efe7da;border-radius:999px;overflow:hidden;margin-top:13px}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--brown2),var(--gold));width:0;transition:.3s}
+.search{width:100%;border:1px solid var(--line);background:white;border-radius:14px;padding:12px 14px;color:var(--ink);outline:none}
+.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,133,40,.14)}
+.chapter-card{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;transition:.2s;min-height:178px}
+.chapter-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 28px rgba(76,47,22,.10)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border-radius:13px;background:var(--cream);color:var(--brown);font-weight:900}
+.chapter-card h3{font-family:Georgia,serif;font-size:20px;line-height:1.2;margin:13px 0 7px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin:5px 4px 0 0;font-size:12px;color:var(--muted);background:white}
+.lesson{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.lesson:last-child{border-bottom:0}
+.dot{width:9px;height:9px;background:var(--gold);border-radius:50%;margin-top:8px;flex:none}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.detail-head h2{font-family:Georgia,serif;margin:8px 0 4px;font-size:30px}
+.quiz-option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:14px;padding:13px 14px;margin-top:9px}
+.quiz-option:hover{border-color:var(--gold)}
+.quiz-option.good{background:#eef5ec;border-color:#6b8f68}
+.quiz-option.bad{background:#f8eaea;border-color:#b27171}
+.flash{min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#fffdf8,#f5ead6);border:1px solid var(--line);border-radius:24px;padding:32px}
+.flash h2{font-family:Georgia,serif;font-size:30px;max-width:760px;margin:15px 0}
+.timeline{display:grid;gap:11px}
+.timeline-item{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.timeline-year{font-weight:900;color:var(--brown)}
+
+.ppt-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ppt-viewer{margin-top:18px;border:1px solid var(--line);background:#2a211a;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.ppt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;background:#fffaf1;border-bottom:1px solid var(--line)}
+.ppt-toolbar h3{font-family:Georgia,serif;margin:0;font-size:20px}
+.ppt-frame{display:block;width:100%;height:76vh;min-height:640px;border:0;background:#33281f}
+.ppt-chapter-card{position:relative}
+.ppt-chapter-card:after{content:"Buka slaid";position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--brown);font-weight:800}
+.ppt-note{padding:12px 15px;background:#fffaf1;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:620px){.ppt-frame{height:68vh;min-height:500px}.ppt-chapter-card:after{position:static;display:block;margin-top:12px}}
+
+
+.note-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note-chapter-card{position:relative}
+.note-chapter-card:after{content:"Buka nota";position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--brown);font-weight:800}
+.note-viewer{margin-top:18px;border:1px solid var(--line);background:#2a211a;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.note-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;background:#fffaf1;border-bottom:1px solid var(--line)}
+.note-toolbar h3{font-family:Georgia,serif;margin:0;font-size:20px}
+.note-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note-stage{background:#d8d0c4;padding:18px;overflow:auto;text-align:center;max-height:78vh}
+.note-page{display:block;width:100%;max-width:1000px;height:auto;margin:0 auto;background:white;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:width .18s ease}
+.note-caption{padding:11px 15px;background:#fffaf1;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.note-page-counter{font-weight:800;color:var(--brown)}
+@media(max-width:620px){
+  .note-stage{padding:8px;max-height:none}
+  .note-chapter-card:after{position:static;display:block;margin-top:12px}
+  .note-controls{width:100%}
+  .note-controls .btn{flex:1}
+}
+
+.footer{text-align:center;color:var(--muted);padding:28px 10px 18px;font-size:14px}
+.footer strong{color:var(--brown)}
+.empty{color:var(--muted);padding:12px 0}
+@media(max-width:850px){
+  .grid-3{grid-template-columns:1fr 1fr}
+ .hero-inner{padding:44px 28px}
+}
+@media(max-width:620px){
+ .shell{padding:10px}
+ .hero{min-height:520px;border-radius:22px}
+ .hero:before{background:linear-gradient(0deg,rgba(29,18,10,.95),rgba(29,18,10,.65))}
+ .hero-inner{padding:70px 22px 34px}
+ .hero p{font-size:16px}
+ .grid-2,.grid-3{grid-template-columns:1fr}
+ .nav{top:4px;overflow-x:auto;flex-wrap:nowrap}
+ .nav button{white-space:nowrap}
+ .timeline-item{grid-template-columns:80px 1fr}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">📜 SEJARAH TINGKATAN 3 KSSM · GOOGLE DRIVE</span>
+      <h1>Jelajah Sejarah Malaysia</h1>
+      <p>Belajar melalui Nota Pantas dan slaid Bab 1–8 yang dipaparkan terus daripada Google Drive, lengkap dengan carian topik, garis masa, kad imbas dan kuiz interaktif.</p>
+      <div class="hero-actions">
+        <button class="btn hero-btn" id="heroStudy">Mula Belajar</button>
+        <button class="btn hero-secondary" id="heroQuiz">⚡ Cabaran Kuiz</button>
+      </div>
+    </div>
+  </section>
+  <nav class="nav" aria-label="Navigasi utama">
+    <button data-view="dashboard" class="active">🏠 Dashboard</button>
+    <button data-view="chapters">📚 Nota Pantas</button>
+    <button data-view="powerpoint">🖥️ Slaid Bab</button>
+    <button data-view="timeline">🕰️ Garis Masa</button>
+    <button data-view="quiz">🧠 Kuiz</button>
+    <button data-view="flashcards">🃏 Kad Imbas</button>
+  </nav>
+
+  <section id="dashboard" class="view active">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="small">KANDUNGAN GOOGLE DRIVE</div>
+        <h2 style="font-family:Georgia,serif;margin:5px 0 9px">Slaid Bab 1–8 Dalam Laman Web</h2>
+        <p class="small" style="line-height:1.65">Pilih bab dan baca slaid terus daripada Google Drive. Kemas kini pada fail Google Slides yang sama akan dipaparkan selepas laman dimuat semula.</p>
+        <button class="btn primary" id="openPowerPoint" style="margin-top:12px">Buka Slaid Bab</button><div class="small" style="margin-top:10px">Memerlukan sambungan internet untuk memaparkan Google Slides dan Nota Pantas.</div>
+      </div>
+      <div class="panel">
+        <div class="small">CARIAN PANTAS</div>
+        <h2 style="font-family:Georgia,serif;margin:5px 0 12px">Cari Fakta & Topik</h2>
+        <input class="search" id="searchInput" type="search" placeholder="Contoh: Perjanjian Bangkok, Rentap, Sistem Residen...">
+        <div id="searchResults" class="small" style="margin-top:10px">Taip kata kunci untuk mencari dalam Bab 1–8.</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:24px"><div><div class="small">MODUL PEMBELAJARAN</div><h2>8 Bab Utama</h2></div><button class="btn" id="seeAll">Lihat Semua Bab</button></div>
+    <div class="grid-3" id="homeChapters"></div>
+  </section>
+
+  <section id="chapters" class="view">
+    <div class="panel">
+      <div class="note-intro">
+        <div>
+          <div class="small">NOTA PANTAS · GOOGLE DRIVE</div>
+          <h2 style="font-family:Georgia,serif;margin:5px 0 6px">Nota Ringkas Sejarah Tingkatan 3</h2>
+          <div class="small">Pilih Bab 1 hingga Bab 8. Nota dipaparkan terus daripada fail “NOTA PRINT SEJ TING 3.pdf” dalam Google Drive.</div>
+        </div>
+      </div>
+      <div class="grid-3" id="noteChapterGrid" style="margin-top:18px"></div>
+    </div>
+
+    <div id="noteViewer" class="ppt-viewer" style="display:block">
+      <div class="ppt-toolbar">
+        <div>
+          <div class="small" id="noteLabel">BAB 1 · NOTA PANTAS</div>
+          <h3 id="noteTitle">Kedatangan Kuasa Barat</h3>
+        </div>
+      </div>
+      <iframe id="noteFrame" class="ppt-frame" title="Nota Pantas Sejarah Tingkatan 3"></iframe>
+      <div class="ppt-note">Gunakan kawalan PDF dalam paparan untuk menatal dan membesarkan nota. Paparan datang terus daripada Google Drive.</div>
+    </div>
+  </section>
+
+
+  <section id="powerpoint" class="view">
+    <div class="panel">
+      <div class="ppt-intro">
+        <div>
+          <div class="small">GOOGLE SLIDES · BAB 1–8</div>
+          <h2 style="font-family:Georgia,serif;margin:5px 0 6px">Slaid Pembelajaran Sejarah Tingkatan 3</h2>
+          <div class="small">Pilih bab. Slaid dipaparkan terus daripada folder Google Drive yang diberikan.</div>
+        </div>
+      </div>
+      <div class="grid-3" id="pptGrid" style="margin-top:18px"></div>
+    </div>
+    <div id="pptViewer" class="ppt-viewer" style="display:none">
+      <div class="ppt-toolbar">
+        <div>
+          <div class="small" id="pptLabel">GOOGLE SLIDES</div>
+          <h3 id="pptTitle">Pilih bab untuk dipaparkan</h3>
+        </div>
+        <a class="btn" id="pptOpenTab" href="#" target="_blank" rel="noopener">Buka dalam Google Slides</a>
+      </div>
+      <iframe id="pptFrame" class="ppt-frame" title="Paparan Google Slides Sejarah Tingkatan 3" allowfullscreen></iframe>
+      <div class="ppt-note">Paparan ini menggunakan fail Google Slides sebenar. Jika kandungan fail yang sama dikemas kini di Google Drive, muat semula laman untuk melihat versi terkini.</div>
+    </div>
+  </section>
+
+  <section id="timeline" class="view">
+    <div class="panel">
+      <div class="section-title"><div><div class="small">KRONOLOGI PILIHAN</div><h2>Garis Masa Sejarah</h2></div></div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-year">1600</div><div>Syarikat Hindia Timur Inggeris (SHTI) ditubuhkan di England.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1786</div><div>Francis Light membuka petempatan British di Pulau Pinang.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1819</div><div>British bertapak di Singapura melalui perjanjian dengan Sultan Hussein dan Temenggung Abdul Rahman.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1824</div><div>Perjanjian London membahagikan lingkungan pengaruh British dan Belanda di Alam Melayu.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1826</div><div>Pulau Pinang, Singapura dan Melaka digabungkan menjadi Negeri-negeri Selat.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1841–1842</div><div>Perjanjian penting mengukuhkan kedudukan James Brooke di Sarawak.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1874</div><div>Perjanjian Pangkor membuka jalan kepada Sistem Residen di Perak.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1875</div><div>J.W.W. Birch dibunuh di Pasir Salak pada 2 November.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1895</div><div>Undang-Undang Tubuh Kerajaan Johor dimasyhurkan.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1909</div><div>Perjanjian Bangkok ditandatangani antara British dan Siam.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1911</div><div>Undang-Undang Bagi Diri Kerajaan Terengganu digubal.</div></div>
+        <div class="timeline-item"><div class="timeline-year">1914</div><div>Johor menerima Penasihat Am British.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="panel">
+      <div class="detail-head">
+        <div><span class="pill" id="quizCounter">Cabaran Kuiz</span><h2 style="font-family:Georgia,serif" id="quizQuestion">Tekan “Mula Kuiz” untuk bermula.</h2></div>
+        <div class="small">Skor: <strong id="quizScore">0</strong></div>
+      </div>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback" style="margin-top:14px" aria-live="polite"></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn primary" id="quizStart">Mula Kuiz</button>
+        <button class="btn" id="quizNext" disabled>Soalan Seterusnya</button>
+        <button class="btn" id="quizReset">Ulang Semula</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="flashcards" class="view">
+    <div class="flash">
+      <span class="pill" id="flashChapter">Bab 1</span>
+      <div class="small" id="flashLabel" style="margin-top:14px">SOALAN</div>
+      <h2 id="flashText"></h2>
+    </div>
+    <div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="flashPrev">← Sebelum</button>
+      <button class="btn primary" id="flashReveal">Lihat Jawapan</button>
+      <button class="btn" id="flashNext">Seterusnya →</button>
+    </div>
+  </section>
+
+  <footer class="footer">Design by <strong>@5Lin2872</strong></footer>
+</main>
+
+<script>
+const chapters = [{"n": 1, "title": "Kedatangan Kuasa Barat", "subtitle": "Kestabilan, kemakmuran dan faktor kedatangan Barat", "topics": ["Kestabilan dan Kemakmuran Negara Kita", "Faktor Kedatangan Kuasa Barat", "Persaingan Kuasa Barat", "Strategi Kuasa Barat"], "points": ["Negara kita mempunyai sistem pemerintahan, perundangan, ekonomi dan pendidikan yang tersusun sebelum kedatangan kuasa Barat.", "Kuasa Barat berminat terhadap kekayaan hasil bumi, hasil alam, perdagangan dan kedudukan strategik Alam Melayu.", "Faktor kedatangan termasuk barangan mewah, pusat pengumpulan barang, pelabuhan persinggahan, agama Kristian dan Revolusi Perindustrian.", "Pada abad ke-19 dan ke-20, perkembangan industri kereta, industri mengetin, Terusan Suez, kapal wap, telegraf dan persaingan kuasa Barat mempercepat peluasan kuasa.", "British menggunakan strategi manipulasi, ugutan atau desakan, tipu helah, perjanjian, pakatan, pajakan dan serangan fizikal."]}, {"n": 2, "title": "Pentadbiran Negeri-negeri Selat", "subtitle": "Pulau Pinang, Singapura dan Melaka", "topics": ["Peluasan Kuasa British", "Perjanjian London 1824", "Pembentukan Negeri-negeri Selat", "Pentadbiran NNS"], "points": ["British berusaha mendapatkan petempatan strategik bagi perdagangan dan keselamatan di Alam Melayu.", "Francis Light menggunakan tipu helah dalam usaha menduduki Pulau Pinang.", "Stamford Raffles memanipulasi isu pewarisan takhta Kesultanan Johor Riau untuk mendapatkan Singapura.", "Perjanjian London 1824 membahagikan Alam Melayu kepada lingkungan pengaruh British dan Belanda.", "Pulau Pinang, Singapura dan Melaka digabungkan sebagai Negeri-negeri Selat pada tahun 1826."]}, {"n": 3, "title": "Pentadbiran Negeri-negeri Melayu Bersekutu", "subtitle": "Kekayaan hasil bumi, Sistem Residen dan NNMB", "topics": ["Kekayaan Bijih Timah dan Emas", "Peluasan Kuasa British", "Sistem Residen", "NNMB"], "points": ["Perak, Selangor, Negeri Sembilan dan Pahang kaya dengan bijih timah serta emas.", "British menggunakan manipulasi, desakan, paksaan dan perjanjian untuk meluaskan kuasa.", "Perjanjian Pangkor 1874 membuka jalan kepada pelaksanaan Sistem Residen di Perak.", "Residen menasihati Raja-raja Melayu dalam pentadbiran kecuali hal agama Islam dan adat Melayu.", "Perak, Selangor, Negeri Sembilan dan Pahang membentuk Negeri-negeri Melayu Bersekutu."]}, {"n": 4, "title": "Pentadbiran Negeri-negeri Melayu Tidak Bersekutu", "subtitle": "Perlis, Kedah, Kelantan, Terengganu dan Johor", "topics": ["Pemerintahan Kesultanan", "Perjanjian Bangkok 1909", "Peluasan British di Johor", "Sistem Pentadbiran NMTB"], "points": ["Perlis, Kedah, Kelantan, Terengganu dan Johor mempunyai sistem kesultanan serta pentadbiran tersendiri.", "British menggunakan strategi perjanjian kerana negeri-negeri Melayu Utara mempunyai hubungan dengan Siam.", "Perjanjian Bangkok 1909 membolehkan British meluaskan pengaruh ke Perlis, Kedah, Kelantan dan Terengganu.", "Johor mengekalkan kedaulatannya lebih lama melalui pentadbiran moden.", "Pada tahun 1914, jawatan Konsul di Johor ditukarkan kepada Penasihat Am British."]}, {"n": 5, "title": "Pentadbiran Barat di Sarawak dan Sabah", "subtitle": "Dinasti Brooke dan Syarikat Borneo Utara British", "topics": ["Pemerintahan Tempatan", "Dinasti Brooke", "SBUB", "Pentadbiran Barat"], "points": ["Sarawak dan Sabah mempunyai sistem pemerintahan tempatan sebelum kedatangan Barat.", "James Brooke menggunakan rundingan, ugutan, perjanjian dan ketenteraan untuk mendapatkan kuasa di Sarawak.", "Perjanjian 1841 dan 1842 mengukuhkan kedudukan James Brooke sebagai pemerintah Sarawak.", "Sabah dikuasai melalui strategi pajakan, pembelian dan perjanjian sebelum pentadbiran SBUB diperkukuh.", "Pentadbiran Barat menyusun wilayah dan hierarki pentadbiran serta mengekalkan sebahagian pembesar tempatan."]}, {"n": 6, "title": "Kesan Pentadbiran Barat terhadap Ekonomi dan Sosial", "subtitle": "Ekonomi moden, pengangkutan dan perubahan sosial", "topics": ["Ekonomi Moden", "Pentadbiran Ekonomi", "Kesan Ekonomi", "Kesan Sosial"], "points": ["Ekonomi moden bercirikan modal besar, tanah, pengeluaran berskala besar, teknologi moden dan penggunaan tenaga buruh yang ramai.", "Perlombongan dan pertanian komersial berkembang untuk memenuhi pasaran eksport.", "Teknologi seperti kapal korek dan teknik torehan getah membantu meningkatkan pengeluaran.", "Kemasukan buruh dari China dan India berkait rapat dengan perkembangan perlombongan dan perladangan.", "Jaringan kereta api, jalan raya, pelabuhan dan telekomunikasi berkembang bagi menyokong kegiatan ekonomi."]}, {"n": 7, "title": "Penentangan Masyarakat Tempatan", "subtitle": "Perjuangan mempertahankan hak dan kedaulatan", "topics": ["Matlamat Perjuangan", "Penentangan Bersenjata", "Mencabar Perjanjian", "Sistem Perundangan"], "points": ["Masyarakat tempatan menentang perubahan pentadbiran Barat yang menjejaskan hak dan kedudukan mereka.", "Tokoh penentangan termasuk Dol Said, Yamtuan Antah, Dato’ Bahaman, Rentap, Sharif Masahor, Tok Janggut, Mat Salleh dan Mat Sator.", "Dato’ Maharaja Lela menentang British di Perak dan J.W.W. Birch dibunuh pada 2 November 1875.", "Haji Abdul Rahman Limbong menggunakan sistem perundangan dan agama dalam penentangan di Terengganu.", "Penentangan berlaku dalam bentuk bersenjata, mencabar perjanjian dan menggunakan sistem perundangan."]}, {"n": 8, "title": "Kebijaksanaan Raja dan Pembesar Melayu Menangani Cabaran Barat", "subtitle": "Diplomasi, undang-undang dan pemodenan", "topics": ["Reaksi Pemerintah", "Durbar", "Diplomasi", "Undang-undang Tubuh", "Pemodenan Negeri"], "points": ["Pemerintah negeri-negeri Melayu Utara membantah kesan Perjanjian Bangkok 1909 terhadap wilayah dan kedaulatan mereka.", "Raja-raja Melayu menggunakan Durbar untuk menyuarakan kepentingan negeri dan bangsa.", "Sultan Abu Bakar Johor dan Sultan Zainal Abidin III Terengganu menggunakan diplomasi menghadapi tekanan British.", "Johor menggubal Undang-Undang Tubuh Kerajaan Johor pada tahun 1895.", "Terengganu menggubal Undang-Undang Bagi Diri Kerajaan Terengganu pada tahun 1911 dan pemodenan pentadbiran digunakan untuk mengecilkan ruang campur tangan British."]}];
+
+const driveSlideIds = {
+  1:'17aBqYicmiPlWut9A0wmkd65iAwfYHYL85eqbW0mRi88',
+  2:'1VswIM61puLhbIVvlope3yx7lMscryZ-I2biPY5HG3Rk',
+  3:'1aCqTGQGIeve3qei4bfmC7x2Hz_wgBDyL71CgjGTVh4s',
+  4:'1RYIw9kPpRo6e1UFaj981IHES3nXlK9Vp1hZniQzbHGc',
+  5:'1DNbr6AHoAqenI0UfyjiNKKrC9Kf6SnlNnvJPg3uuZys',
+  6:'1CQVBHQinx-LjjqX3_kFAziqpUBT9B4nj51dQo9Lg33g',
+  7:'1gpYH1apvOMSiTWAe9oBiTQJF8bGtVEFh1Lr3Ggp9euI',
+  8:'1IIb16k8OTH3uOBXYv2flXkvM5tloL7G2ZHtvHcBdSaY'
+};
+const notePdfId = '1Q2zbxA19O_1CJD23duU-a5gU9M7dh2pa';
+const noteStartPages = {1:2,2:6,3:10,4:14,5:18,6:22,7:26,8:30};
+
+const quizData = [["Apakah syarikat British yang ditubuhkan pada tahun 1600?", ["Syarikat Hindia Timur Inggeris (SHTI)", "SBUB", "Syarikat Borneo Berhad", "Straits Steamship"], 0, "SHTI ditubuhkan di England pada tahun 1600."], ["Perjanjian manakah membahagikan Alam Melayu kepada lingkungan pengaruh British dan Belanda?", ["Perjanjian Pangkor 1874", "Perjanjian London 1824", "Perjanjian Bangkok 1909", "Perjanjian British-Terengganu 1910"], 1, "Perjanjian London 1824 menjadi titik penting pembahagian pengaruh British dan Belanda."], ["Siapakah yang menggunakan tipu helah untuk mendapatkan Pulau Pinang?", ["Andrew Clarke", "Francis Light", "J.W.W. Birch", "Stamford Raffles"], 1, "Francis Light memberi janji bantuan yang tidak disahkan oleh SHTI."], ["Negeri manakah yang membentuk Negeri-negeri Melayu Bersekutu?", ["Perlis, Kedah, Kelantan, Terengganu", "Perak, Selangor, Negeri Sembilan, Pahang", "Johor, Kedah, Perak, Pahang", "Melaka, Pulau Pinang, Singapura, Perak"], 1, "NNMB melibatkan Perak, Selangor, Negeri Sembilan dan Pahang."], ["Apakah perjanjian yang membuka jalan kepada Sistem Residen di Perak?", ["Perjanjian Pangkor 1874", "Perjanjian London 1824", "Perjanjian Bangkok 1909", "Perjanjian Setia 1885"], 0, "Perjanjian Pangkor 1874 mengukuhkan kuasa British di Perak."], ["Perjanjian Bangkok antara British dan Siam ditandatangani pada tahun berapa?", ["1824", "1874", "1895", "1909"], 3, "Perjanjian Bangkok ditandatangani pada 10 Mac 1909."], ["Apakah empat strategi utama James Brooke mendapatkan kuasa pemerintahan di Sarawak?", ["Rundingan, ugutan, perjanjian, ketenteraan", "Pajakan, pilihan raya, migrasi, diplomasi", "Monopoli, pendidikan, cukai, pakatan", "Pembangunan, pilihan raya, pentadbiran, perdagangan"], 0, "Nota Bab 5 menyenaraikan rundingan, ugutan, perjanjian dan ketenteraan."], ["Apakah antara ciri ekonomi moden yang diperkenalkan kuasa Barat?", ["Modal kecil dan sara diri", "Modal besar dan teknologi moden", "Tanpa penggunaan buruh", "Pengeluaran keluarga sahaja"], 1, "Ekonomi moden menggunakan modal besar, teknologi moden dan pengeluaran berskala besar."], ["Siapakah tokoh yang dikenali sebagai 'penggoncang dunia'?", ["Tok Janggut", "Rentap", "Mat Salleh", "Dol Said"], 1, "Rentap bermaksud 'penggoncang dunia'."], ["Siapakah Residen British yang dibunuh di Pasir Salak pada 2 November 1875?", ["J.W.W. Birch", "Frank Swettenham", "Martin Lister", "J.G. Davidson"], 0, "J.W.W. Birch dibunuh dalam penentangan di Perak."], ["Negeri Melayu manakah memasyhurkan Undang-Undang Tubuh pada tahun 1895?", ["Johor", "Kedah", "Perlis", "Kelantan"], 0, "Sultan Abu Bakar memasyhurkan Undang-Undang Tubuh Kerajaan Johor pada 14 April 1895."]];
+const flashcards = [["Bab 1", "Apakah tiga unsur yang menunjukkan kestabilan negara kita sebelum kedatangan Barat?", "Sistem pemerintahan dan struktur sosial, perundangan serta hubungan luar."], ["Bab 1", "Mengapakah Terusan Suez penting?", "Terusan Suez mempercepat urusan perdagangan antara Alam Melayu dengan Eropah."], ["Bab 2", "Apakah tiga petempatan utama Negeri-negeri Selat?", "Pulau Pinang, Singapura dan Melaka."], ["Bab 3", "Apakah peranan utama Residen British?", "Menasihati Raja-raja Melayu dalam pentadbiran kecuali agama Islam dan adat Melayu."], ["Bab 4", "Apakah kesan utama Perjanjian Bangkok 1909 kepada negeri Melayu Utara?", "British meluaskan pengaruh ke Perlis, Kedah, Kelantan dan Terengganu."], ["Bab 5", "Siapakah Raja Putih pertama Sarawak?", "James Brooke."], ["Bab 6", "Nyatakan lima ciri ekonomi moden.", "Modal besar, tanah, pengeluaran berskala besar, teknologi moden dan tenaga buruh yang ramai."], ["Bab 7", "Apakah tiga bentuk penentangan masyarakat tempatan?", "Penentangan bersenjata, mencabar perjanjian dan menggunakan sistem perundangan."], ["Bab 8", "Mengapakah Raja-raja Melayu menggubal Undang-Undang Tubuh?", "Untuk memperkukuh pemerintahan negeri dan menghalang campur tangan kuasa asing."]];
+
+const state = {
+  quizIndex: 0, quizScore: 0, answered: false, flashIndex: 0, flashReveal: false
+};
+
+const $ = id => document.getElementById(id);
+
+function setView(id){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+  window.scrollTo({top: 500, behavior:'smooth'});
+}
+document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+function chapterCard(c){
+  return `<button class="chapter-card note-chapter-card" data-chapter="${c.n}">
+    <span class="badge">${c.n}</span>
+    <h3>${c.title}</h3>
+    <div class="small">${c.subtitle}</div>
+    <div>${c.topics.slice(0,2).map(t => `<span class="pill">${t}</span>`).join('')}</div>
+  </button>`;
+}
+
+function renderNoteChapterGrid(){
+  $('noteChapterGrid').innerHTML = chapters.map(chapterCard).join('');
+  document.querySelectorAll('#noteChapterGrid [data-chapter]').forEach(b =>
+    b.addEventListener('click', () => openNoteChapter(Number(b.dataset.chapter)))
+  );
+}
+
+function renderChapterGrids(){
+  $('homeChapters').innerHTML = chapters.slice(0,6).map(chapterCard).join('');
+  document.querySelectorAll('#homeChapters [data-chapter]').forEach(b =>
+    b.addEventListener('click', () => openNoteChapter(Number(b.dataset.chapter)))
+  );
+  renderNoteChapterGrid();
+}
+
+function openNoteChapter(n){
+  const c = chapters.find(x => x.n === n);
+  if(!c) return;
+  setView('chapters');
+  $('noteLabel').textContent = `BAB ${n} · NOTA PANTAS`;
+  $('noteTitle').textContent = c.title;
+  const page = noteStartPages[n] || 2;
+  $('noteFrame').src = `https://drive.google.com/file/d/${notePdfId}/preview#page=${page}`;
+  setTimeout(() => $('noteViewer').scrollIntoView({behavior:'smooth', block:'start'}), 120);
+}
+
+function openChapter(n){
+  openNoteChapter(n);
+}
+
+$('searchInput').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  if(!q){ $('searchResults').textContent = 'Taip kata kunci untuk mencari dalam Bab 1–8.'; return; }
+  const hits = chapters.filter(c => (c.title+' '+c.subtitle+' '+c.topics.join(' ')+' '+c.points.join(' ')).toLowerCase().includes(q));
+  if(!hits.length){ $('searchResults').textContent = 'Tiada padanan ditemui. Cuba kata kunci lain.'; return; }
+  $('searchResults').innerHTML = hits.map(c => `<button class="btn search-hit" data-hit="${c.n}" style="margin:4px 5px 0 0">Bab ${c.n}</button>`).join('');
+  document.querySelectorAll('.search-hit').forEach(b => b.addEventListener('click', () => openChapter(Number(b.dataset.hit))));
+});
+
+
+function pptCard(c){
+  return `<button class="chapter-card ppt-chapter-card" data-ppt="${c.n}">
+    <span class="badge">${c.n}</span>
+    <h3>${c.title}</h3>
+    <div class="small">Slaid Google Drive Bab ${c.n}</div>
+  </button>`;
+}
+
+function renderPowerPointGrid(){
+  $('pptGrid').innerHTML = chapters.map(pptCard).join('');
+  document.querySelectorAll('[data-ppt]').forEach(b => b.addEventListener('click', () => openPowerPoint(Number(b.dataset.ppt))));
+}
+
+function openPowerPoint(n){
+  const c = chapters.find(x => x.n === n);
+  const id = driveSlideIds[n];
+  if(!c || !id) return;
+  setView('powerpoint');
+  $('pptViewer').style.display = 'block';
+  $('pptLabel').textContent = `BAB ${n} · GOOGLE SLIDES`;
+  $('pptTitle').textContent = c.title;
+  $('pptFrame').src = `https://docs.google.com/presentation/d/${id}/embed?start=false&loop=false&delayms=3000`;
+  $('pptOpenTab').href = `https://docs.google.com/presentation/d/${id}/edit`;
+  setTimeout(() => $('pptViewer').scrollIntoView({behavior:'smooth', block:'start'}), 120);
+}
+
+function renderQuiz(){
+  const item = quizData[state.quizIndex];
+  $('quizCounter').textContent = `Soalan ${state.quizIndex+1} / ${quizData.length}`;
+  $('quizQuestion').textContent = item[0];
+  $('quizScore').textContent = state.quizScore;
+  $('quizOptions').innerHTML = item[1].map((o,i)=>`<button class="quiz-option" data-option="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+  $('quizFeedback').textContent = '';
+  $('quizNext').disabled = true;
+  state.answered = false;
+  document.querySelectorAll('.quiz-option').forEach(b => b.addEventListener('click', () => answerQuiz(Number(b.dataset.option))));
+}
+
+function answerQuiz(i){
+  if(state.answered) return;
+  state.answered = true;
+  const item = quizData[state.quizIndex];
+  document.querySelectorAll('.quiz-option').forEach((b,index)=>{
+    b.disabled = true;
+    if(index === item[2]) b.classList.add('good');
+    if(index === i && index !== item[2]) b.classList.add('bad');
+  });
+  if(i === item[2]) {
+    state.quizScore++;
+    $('quizFeedback').textContent = '✅ Betul! ' + item[3];
+  } else {
+    $('quizFeedback').textContent = '❌ Belum tepat. ' + item[3];
+  }
+  $('quizScore').textContent = state.quizScore;
+  $('quizNext').disabled = false;
+}
+
+function finishQuiz(){
+  $('quizQuestion').textContent = `Kuiz tamat — skor ${state.quizScore} daripada ${quizData.length}`;
+  $('quizOptions').innerHTML = '';
+  $('quizFeedback').textContent = state.quizScore >= 9 ? '🏆 Cemerlang! Penguasaan anda sangat baik.' : state.quizScore >= 6 ? '👍 Bagus! Ulang kaji beberapa topik untuk meningkatkan skor.' : '📚 Teruskan ulang kaji Bab 1–8 dan cuba lagi.';
+  $('quizNext').disabled = true;
+}
+
+function nextQuiz(){
+  if(state.quizIndex < quizData.length-1){ state.quizIndex++; renderQuiz(); }
+  else finishQuiz();
+}
+function resetQuiz(){
+  state.quizIndex = 0; state.quizScore = 0; state.answered = false; renderQuiz();
+}
+
+function renderFlash(){
+  const f = flashcards[state.flashIndex];
+  $('flashChapter').textContent = f[0];
+  $('flashLabel').textContent = state.flashReveal ? 'JAWAPAN' : 'SOALAN';
+  $('flashText').textContent = state.flashReveal ? f[2] : f[1];
+  $('flashReveal').textContent = state.flashReveal ? 'Lihat Soalan' : 'Lihat Jawapan';
+}
+
+
+
+$('heroStudy').addEventListener('click', () => openNoteChapter(1));
+$('heroQuiz').addEventListener('click', () => { setView('quiz'); resetQuiz(); });
+$('openPowerPoint').addEventListener('click', () => setView('powerpoint'));
+$('seeAll').addEventListener('click', () => setView('chapters'));
+$('quizStart').addEventListener('click', resetQuiz);
+$('quizNext').addEventListener('click', nextQuiz);
+$('quizReset').addEventListener('click', resetQuiz);
+$('flashReveal').addEventListener('click', () => { state.flashReveal = !state.flashReveal; renderFlash(); });
+$('flashNext').addEventListener('click', () => { state.flashIndex=(state.flashIndex+1)%flashcards.length; state.flashReveal=false; renderFlash(); });
+$('flashPrev').addEventListener('click', () => { state.flashIndex=(state.flashIndex-1+flashcards.length)%flashcards.length; state.flashReveal=false; renderFlash(); });
+
+renderChapterGrids();
+openNoteChapter(1);
+setView('dashboard');
+renderPowerPointGrid();
+renderFlash();
+</script>
+</body>
+</html>
